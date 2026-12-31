@@ -11,7 +11,7 @@ drawCells(numberOfCells);
 cellsButton.addEventListener("click", (event) => {
       numberOfCells = Math.trunc(+prompt("Set the new number, it must be lower than 10:"));//Ask user for the new cells number
 
-      if(Number.isInteger(numberOfCells) && numberOfCells**2 <=100 && numberOfCells){//check if the input is correct
+      if(Number.isInteger(numberOfCells) && numberOfCells**2 <=100 && numberOfCells && numberOfCells>0){//check if the input is correct
         document.querySelector(".gridContainer").remove();
         cellsButton.querySelector(".strongBTN").textContent = "▦ N° Celdas " + numberOfCells + " x " + numberOfCells;
         drawCells(numberOfCells**2);//Draw the cells
@@ -44,6 +44,7 @@ clearButton.addEventListener("click", (event) => {
     });
 });
 
+//Function drawCells:
 function drawCells(cellToDraw){
     //First create the gridContainer and add it into the gameContainer
     const gridContainer = document.createElement("gridContainer");//Create gridContainer
